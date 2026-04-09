@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wat is AI? — ai-werkers</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #1B3A5C;
+      --blue: #00B4D8;
+      --blue-pale: #E0F7FC;
+      --blue-mid: #0096B4;
+      --warm: #FFF8F0;
+      --amber: #F59E0B;
+      --green: #10B981;
+      --red: #EF4444;
+      --text: #1a2333;
+      --text-mid: #4A5568;
+      --text-light: #718096;
+      --bg: #F7F9FC;
+      --white: #ffffff;
+      --radius: 20px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 18px;
+      line-height: 1.75;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--navy);
+      padding: 14px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.15);
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .nav-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--blue);
+      display: inline-block;
+    }
+    .nav-logo {
+      font-size: 17px;
+      font-weight: 800;
+      color: white;
+      letter-spacing: -0.3px;
+    }
+    .nav-logo span { color: var(--blue); }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--blue); }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #0a2540 100%);
+      color: white;
+      padding: 100px 32px 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,180,216,0.12) 0%, transparent 70%);
+      top: -150px; right: -150px;
+      pointer-events: none;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(0,180,216,0.15);
+      color: var(--blue);
+      border: 1px solid rgba(0,180,216,0.3);
+      border-radius: 50px;
+      padding: 6px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 58px);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero h1 span { color: var(--blue); }
+    .hero p {
+      font-size: clamp(17px, 2.5vw, 22px);
+      color: rgba(255,255,255,0.75);
+      max-width: 580px;
+      margin: 0 auto 40px;
+      line-height: 1.65;
+    }
+    .hero-scroll {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--blue);
+      color: white;
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 16px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .hero-scroll:hover { background: var(--blue-mid); transform: translateY(-2px); }
+    .hero-scroll svg { width: 18px; height: 18px; }
+
+    /* ── CHAPTER LAYOUT ── */
+    .chapter {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 80px 24px;
+    }
+    .chapter-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: white;
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+    .chapter h2 {
+      font-size: clamp(24px, 3.5vw, 36px);
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 24px;
+    }
+    .chapter h2 span { color: var(--blue); }
+    .chapter p {
+      font-size: clamp(16px, 2vw, 20px);
+      color: var(--text-mid);
+      margin-bottom: 20px;
+      line-height: 1.8;
+    }
+    .chapter p strong { color: var(--navy); font-weight: 700; }
+
+    /* ── DIVIDER ── */
+    .divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(27,58,92,0.12), transparent);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* ── CALLOUT BOXES ── */
+    .callout {
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      margin: 32px 0;
+      font-size: clamp(16px, 2vw, 19px);
+      line-height: 1.75;
+    }
+    .callout-blue {
+      background: var(--blue-pale);
+      border-left: 5px solid var(--blue);
+      color: var(--navy);
+    }
+    .callout-amber {
+      background: #FFFBEB;
+      border-left: 5px solid var(--amber);
+      color: #78350F;
+    }
+    .callout-red {
+      background: #FEF2F2;
+      border-left: 5px solid var(--red);
+      color: #7F1D1D;
+    }
+    .callout-green {
+      background: #ECFDF5;
+      border-left: 5px solid var(--green);
+      color: #064E3B;
+    }
+    .callout-icon {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      margin-bottom: 10px;
+    }
+    .callout-icon svg { width: 20px; height: 20px; }
+    .callout-blue .callout-icon { background: rgba(0,180,216,0.18); }
+    .callout-blue .callout-icon svg { stroke: var(--blue-mid); }
+    .callout-amber .callout-icon { background: rgba(245,158,11,0.15); }
+    .callout-amber .callout-icon svg { stroke: #D97706; }
+    .callout-red .callout-icon { background: rgba(239,68,68,0.12); }
+    .callout-red .callout-icon svg { stroke: #DC2626; }
+    .callout-green .callout-icon { background: rgba(16,185,129,0.15); }
+    .callout-green .callout-icon svg { stroke: #059669; }
+    .callout strong { font-weight: 700; }
+
+    /* ── FEATURE GRID ── */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 18px;
+      margin: 32px 0;
+    }
+    .feature-card {
+      background: white;
+      border-radius: 16px;
+      padding: 24px 20px;
+      border: 1.5px solid rgba(27,58,92,0.08);
+      box-shadow: 0 2px 12px rgba(27,58,92,0.06);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .feature-card:hover { transform: translateY(-3px); box-shadow: 0 6px 24px rgba(27,58,92,0.1); }
+    .feature-card .icon { width: 44px; height: 44px; margin-bottom: 14px; background: var(--blue-pale); border-radius: 12px; display: flex; align-items: center; justify-content: center; padding: 10px; }
+    .feature-card .icon svg { width: 100%; height: 100%; stroke: var(--navy); }
+    .feature-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .feature-card p {
+      font-size: 15px;
+      color: var(--text-mid);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* ── VERSUS BOX ── */
+    .versus {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 32px 0;
+    }
+    .versus-box {
+      border-radius: 16px;
+      padding: 22px 20px;
+    }
+    .versus-before {
+      background: #F3F4F6;
+      border: 1.5px solid #D1D5DB;
+    }
+    .versus-after {
+      background: var(--blue-pale);
+      border: 1.5px solid var(--blue);
+    }
+    .versus-label {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .versus-before .versus-label { color: var(--text-light); }
+    .versus-after .versus-label { color: var(--blue-mid); }
+    .versus-box p {
+      font-size: 15px;
+      color: var(--text-mid);
+      line-height: 1.65;
+      margin: 0;
+    }
+
+    /* ── WOORDENLIJST ── */
+    .word-list {
+      margin: 32px 0;
+    }
+    .word-item {
+      background: white;
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 14px;
+      border: 1.5px solid rgba(27,58,92,0.08);
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+    .word-term {
+      background: var(--navy);
+      color: white;
+      border-radius: 8px;
+      padding: 4px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .word-def {
+      font-size: clamp(15px, 1.8vw, 17px);
+      color: var(--text-mid);
+      line-height: 1.7;
+    }
+
+    /* ── AI-WERKERS SHOWCASE ── */
+    .showcase-bg {
+      background: linear-gradient(135deg, var(--navy) 0%, #0a2540 100%);
+      padding: 80px 24px;
+    }
+    .showcase-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .showcase-bg h2 {
+      font-size: clamp(24px, 3.5vw, 36px);
+      font-weight: 800;
+      color: white;
+      margin-bottom: 12px;
+    }
+    .showcase-bg h2 span { color: var(--blue); }
+    .showcase-bg .lead {
+      color: rgba(255,255,255,0.72);
+      font-size: clamp(16px, 2vw, 19px);
+      margin-bottom: 48px;
+      line-height: 1.75;
+    }
+    .tool-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius);
+      padding: 28px 26px;
+      margin-bottom: 20px;
+      display: flex;
+      gap: 22px;
+      align-items: flex-start;
+    }
+    .tool-icon {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      background: rgba(0,180,216,0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      flex-shrink: 0;
+    }
+    .tool-body h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 8px;
+    }
+    .tool-body p {
+      font-size: 16px;
+      color: rgba(255,255,255,0.68);
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    /* ── TIPS SECTIE ── */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin: 32px 0;
+    }
+    .tip-card {
+      background: white;
+      border-radius: 16px;
+      padding: 24px 20px;
+      border: 1.5px solid rgba(27,58,92,0.08);
+      text-align: center;
+    }
+    .tip-card .tip-num {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--blue-pale);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+    }
+    .tip-card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .tip-card p {
+      font-size: 14px;
+      color: var(--text-mid);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,0.55);
+      text-align: center;
+      padding: 40px 24px;
+      font-size: 14px;
+    }
+    footer strong { color: white; }
+
+    /* ── PROGRESS BAR ── */
+    #progress-bar {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3px;
+      background: var(--blue);
+      z-index: 999;
+      transition: width 0.1s;
+    }
+
+    /* ── MOBILE ── */
+    /* ── HAMBURGER ── */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 6px;
+      border: none;
+      background: transparent;
+    }
+    .hamburger span {
+      display: block;
+      width: 22px; height: 2px;
+      background: white;
+      border-radius: 2px;
+      transition: all 0.25s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      background: var(--navy);
+      padding: 0 18px 16px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      color: rgba(255,255,255,0.82);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 13px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      transition: color 0.2s;
+    }
+    .mobile-menu a:last-child { border-bottom: none; }
+    .mobile-menu a:hover { color: var(--blue); }
+
+    @media (max-width: 600px) {
+      nav { padding: 12px 18px; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero { padding: 70px 20px 60px; }
+      .chapter { padding: 60px 20px; }
+      .versus { grid-template-columns: 1fr; }
+      .showcase-bg { padding: 60px 20px; }
+      .tool-card { flex-direction: column; gap: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="progress-bar" style="width:0%"></div>
+
+<!-- ── NAV ── -->
+<nav>
+  <a class="nav-brand" href="#">
+    <span class="nav-dot"></span>
+    <span class="nav-logo"><span>ai</span>-werkers</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#wat-is-ai">Wat is AI?</a></li>
+    <li><a href="#wat-kan-het">Wat kan het?</a></li>
+    <li><a href="#opgelet">Opgelet</a></li>
+    <li><a href="#ons-werk">Ons werk</a></li>
+    <li><a href="#tips">Tips</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#wat-is-ai" onclick="closeMenu()">Wat is AI?</a>
+  <a href="#wat-kan-het" onclick="closeMenu()">Wat kan het?</a>
+  <a href="#opgelet" onclick="closeMenu()">Opgelet</a>
+  <a href="#ons-werk" onclick="closeMenu()">Ons werk</a>
+  <a href="#tips" onclick="closeMenu()">Tips</a>
+</div>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-tag">Speciaal voor jou uitgelegd</div>
+  <h1>Kunstmatige intelligentie — <span>wat is het nou eigenlijk?</span></h1>
+  <p>Iedereen praat erover. Maar wat doet het echt? En waar moet je op letten? Dit legt het gewoon uit — zonder moeilijke woorden.</p>
+  <a href="#wat-is-ai" class="hero-scroll">
+    Lees verder
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+  </a>
+</section>
+
+<!-- ── H1: WAT IS AI? ── -->
+<section id="wat-is-ai" class="chapter">
+  <div class="chapter-num">1</div>
+  <h2>Wat is <span>kunstmatige intelligentie</span>?</h2>
+
+  <p>
+    <strong>Het begint met een simpele vraag:</strong> stel je voor dat je een kind leert schrijven. Je geeft het duizenden boeken te lezen. Na een tijdje kan het zelf zinnen afmaken. Het "begrijpt" de taal niet echt — maar het heeft zóveel gelezen dat het heel goed raadt wat er volgt.
+  </p>
+
+  <p>
+    Kunstmatige intelligentie — kortweg <strong>AI</strong> — werkt precies zo. Een computerprogramma heeft miljarden zinnen gelezen: boeken, krantenartikelen, websites, gesprekken. Daarna kan het zelf teksten schrijven, vragen beantwoorden en uitleg geven. Het "denkt" niet echt — het raadt heel slim wat het beste antwoord is.
+  </p>
+
+  <div class="callout callout-blue">
+    <div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></div>
+    <strong>Met één zin uitgelegd:</strong> AI is een computerprogramma dat zo veel tekst heeft gelezen dat het zelf heel geloofwaardig kan schrijven, vertalen, samenvatten en uitleggen.
+  </div>
+
+  <p>
+    Het is geen robot met ogen en oren. Het is geen computer die "nadenkt" zoals mensen dat doen. Het is eerder een ongelooflijk snel en slim <strong>antwoordapparaat</strong> — gevoed door alles wat mensen ooit hebben opgeschreven.
+  </p>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── H2: WAAROM PRAAT IEDEREEN EROVER? ── -->
+<section id="google" class="chapter">
+  <div class="chapter-num">2</div>
+  <h2>Waarom praat <span>iedereen</span> er nu over?</h2>
+
+  <p>
+    AI bestaat eigenlijk al tientallen jaren. Maar tot voor kort was het alleen voor wetenschappers. Dat is nu veranderd. Groot nieuws: <strong>je gebruikt het al</strong>, ook al weet je dat misschien niet.
+  </p>
+
+  <div class="versus">
+    <div class="versus-box versus-before">
+      <div class="versus-label">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        Vroeger — Google
+      </div>
+      <p>Je typt "pijn in mijn knie". Je krijgt tien blauwe links. Je klikt ze een voor een aan en zoekt zelf het antwoord.</p>
+    </div>
+    <div class="versus-box versus-after">
+      <div class="versus-label">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        Nu — Google met AI
+      </div>
+      <p>Je typt "pijn in mijn knie". Je krijgt bovenaan een kant-en-klaar antwoord: oorzaken, wat je kunt doen, wanneer naar de dokter.</p>
+    </div>
+  </div>
+
+  <p>
+    Dat antwoord bovenaan — dat is AI. <strong>Google heeft het ingebouwd in de zoekfunctie.</strong> Microsoft heeft het in Office gestopt. Apple heeft het in de iPhone. Het zit inmiddels overal.
+  </p>
+
+  <div class="callout callout-amber">
+    <div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+    <strong>Let op:</strong> dat AI-antwoord bovenaan Google is handig, maar het is <em>niet altijd correct</em>. Verderop in dit artikel leg ik uit waarom — en hoe je dat herkent.
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── H3: WAT KAN HET GOED? ── -->
+<section id="wat-kan-het" class="chapter">
+  <div class="chapter-num">3</div>
+  <h2>Wat kan AI <span>goed</span>?</h2>
+
+  <p>
+    AI is echt heel handig — als je weet waarvoor je het kunt gebruiken. Hier zijn de dingen waar het uitblinkt:
+  </p>
+
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      </div>
+      <h3>Teksten schrijven</h3>
+      <p>Een brief naar de gemeente, een verjaardagsgedicht, een klachtenbrief — AI schrijft het in seconden.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      </div>
+      <h3>Samenvatten</h3>
+      <p>Een lang artikel van drie pagina's? AI vat het samen in vijf zinnen.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+      </div>
+      <h3>Vertalen</h3>
+      <p>Engels, Duits, Frans — AI vertaalt vloeiend en veel beter dan de oude programma's.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      </div>
+      <h3>Vragen beantwoorden</h3>
+      <p>Je kunt het alles vragen: "Hoe maak ik stamppot?" of "Wat is het verschil tussen een testament en een codicil?"</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      <h3>Uitleggen</h3>
+      <p>Moeilijke onderwerpen worden eenvoudig uitgelegd — zo simpel als jij het wilt.</p>
+    </div>
+    <div class="feature-card">
+      <div class="icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      </div>
+      <h3>Plannen en organiseren</h3>
+      <p>AI kan je helpen een weekmenu te maken, een reis te plannen of je agenda te ordenen.</p>
+    </div>
+  </div>
+
+  <div class="callout callout-green">
+    <div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+    <strong>Goed voorbeeld:</strong> Je wilt een brief schrijven aan je zorgverzekeraar over een afgewezen declaratie, maar je weet niet hoe je dat moet formuleren. Je typt je situatie in bij ChatGPT of Google. Binnen tien seconden heb je een complete, nette brief — klaar om te verzenden.
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── H4: OPGELET — HALLUCINATION ── -->
+<section id="opgelet" class="chapter">
+  <div class="chapter-num">4</div>
+  <h2><span>Opgelet:</span> AI kan de mist ingaan</h2>
+
+  <p>
+    Tot nu toe klinkt het allemaal heel positief. Maar er is een belangrijk nadeel dat je moet kennen: <strong>AI kan fouten maken — en dat doet het met grote zelfverzekerdheid.</strong>
+  </p>
+
+  <div class="callout callout-red">
+    <div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+    <strong>Hallucination</strong> — dit is het woord dat experts gebruiken. Het betekent: AI verzint soms feiten die helemaal niet kloppen. Niet omdat het liegt, maar omdat het "raadt" — en soms raadt het verkeerd. Het geeft dit verkeerde antwoord met precies dezelfde zelfverzekerde toon als een correct antwoord.
+  </div>
+
+  <p>
+    Denk aan een vriend die altijd overal antwoord op heeft. Soms klopt wat hij zegt precies. Maar soms zegt hij iets met grote overtuiging — en heeft hij het gewoon helemaal fout. <strong>AI lijkt daarop.</strong>
+  </p>
+
+  <p>
+    <strong>Concrete voorbeelden van wat mis kan gaan:</strong>
+  </p>
+
+  <div class="word-list">
+    <div class="word-item">
+      <span class="word-term">Verkeerde feiten</span>
+      <span class="word-def">AI kan een naam, datum of cijfer gewoon verzinnen. "Wie won in 1974 het WK voetbal?" — AI geeft misschien een fout antwoord, maar met volle overtuiging.</span>
+    </div>
+    <div class="word-item">
+      <span class="word-term">Verouderde info</span>
+      <span class="word-def">AI heeft een "kennis-einddatum". Het weet niet wat er gisteren is gebeurd. Politiek nieuws, nieuwe wetten, aandelenkoersen — controleer die altijd elders.</span>
+    </div>
+    <div class="word-item">
+      <span class="word-term">Minder zoekresultaten</span>
+      <span class="word-def">Vroeger kreeg je bij Google tien websites te zien. Nu zie je vaak alleen het AI-antwoord. Dat antwoord kán correct zijn — maar de bronnen erachter zijn verborgen. Je krijgt minder keuze.</span>
+    </div>
+  </div>
+
+  <div class="callout callout-amber">
+    <div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+    <strong>De gouden regel:</strong> gebruik AI als een eerste stap, niet als het laatste woord. Bij medische vragen, juridische zaken of nieuws: <em>altijd</em> een tweede bron raadplegen.
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── H5: BEÏNVLOEDING EN AFHANKELIJKHEID ── -->
+<section id="kritisch" class="chapter">
+  <div class="chapter-num">5</div>
+  <h2>AI beïnvloedt je — <span>ook als je het niet merkt</span></h2>
+
+  <p>
+    Er is nog iets wat belangrijk is om te weten. AI-tools zijn gemaakt door grote Amerikaanse bedrijven: Google, Microsoft, Meta en OpenAI. Dat zijn bedrijven die keuzes maken over wat jij te zien krijgt.
+  </p>
+
+  <div class="word-list">
+    <div class="word-item">
+      <span class="word-term">Filterballon</span>
+      <span class="word-def">AI leert van jouw gedrag. Als jij altijd nieuws van één kant leest, gaat het je steeds meer van datzelfde laten zien. Je ziet dan minder van de andere kant — zonder dat je het doorhebt.</span>
+    </div>
+    <div class="word-item">
+      <span class="word-term">Afhankelijkheid</span>
+      <span class="word-def">Hoe meer je AI gebruikt, hoe meer je ervan afhankelijk wordt. Als een dienst uitvalt, of de regels veranderen, of het bedrijf besluit iets niet meer te laten zien — dan heb je een probleem.</span>
+    </div>
+    <div class="word-item">
+      <span class="word-term">Geen neutrale machine</span>
+      <span class="word-def">AI is niet objectief. Het is gebouwd door mensen met keuzes en belangen. Het kan politieke onderwerpen anders behandelen dan jij verwacht, of sommige meningen weglaten.</span>
+    </div>
+  </div>
+
+  <p>
+    Dat wil niet zeggen dat je AI niet kunt gebruiken — maar wel dat je <strong>kritisch blijft</strong>. Gebruik het als gereedschap, niet als waarheid.
+  </p>
+
+  <div class="callout callout-blue">
+    <div class="callout-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+    <strong>Onthoud:</strong> AI is een slim hulpmiddel. Jij hebt nog altijd het beste verstand. Blijf nadenken, blijf vragen stellen, en neem niet alles klakkeloos aan. Dat is precies wat je je hele leven al doet — en dat werkt ook hier.
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── H6: AI-WERKERS SHOWCASE ── -->
+<section id="ons-werk" class="showcase-bg">
+  <div class="showcase-inner">
+    <div class="chapter-num" style="background:rgba(0,180,216,0.2);color:var(--blue)">6</div>
+    <h2>Zo gebruiken <span>wij</span> AI in ons werk</h2>
+    <p class="lead">
+      Bij ai-werkers helpen we bedrijven om AI slim in te zetten — niet als vervanging van mensen, maar als handige assistent die het werk makkelijker maakt. Hier zijn drie dingen die we bouwen.
+    </p>
+
+    <div class="tool-card">
+      <div class="tool-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#00B4D8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      </div>
+      <div class="tool-body">
+        <h3>Slim e-mailbeheer</h3>
+        <p>Wie veel e-mail ontvangt, verliest er tijd aan. AI leest mee, sorteert automatisch wat urgent is en stelt antwoorden voor. Niet de mens vervangt — maar de mens helpt. Je houdt zelf altijd de controle over wat er verstuurd wordt.</p>
+      </div>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#00B4D8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      </div>
+      <div class="tool-body">
+        <h3>Grote hoeveelheden data omzetten naar een bruikbaar overzicht</h3>
+        <p>Bedrijven werken met bergen aan informatie: Excel-bestanden, PDF's, e-mails, websites. AI leest al die bronnen tegelijk en zet ze om naar één overzichtelijk bestand. Dat bestand kan dan automatisch een systeem bijwerken — zoals een prijslijst up-to-date houden — of direct ingelezen worden in een klantensysteem (CRM). Wat vroeger uren werk was, doet AI in minuten.</p>
+      </div>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#00B4D8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2z"/><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="1" fill="#00B4D8"/></svg>
+      </div>
+      <div class="tool-body">
+        <h3>VisitFlow — bezoekrapporten via spraak</h3>
+        <p>Een accountmanager bezoekt de hele dag klanten. Na elk bezoek moet hij een rapport schrijven — dat kost veel tijd. Met VisitFlow spreekt hij zijn notities in tijdens de rit terug. AI zet het om naar een compleet, netjes rapport. De verkoper heeft meer tijd voor de klant, minder voor papierwerk.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── H7: TIPS ── -->
+<section id="tips" class="chapter">
+  <div class="chapter-num">7</div>
+  <h2>Vijf <span>praktische tips</span> om slim met AI om te gaan</h2>
+
+  <p>Je hoeft geen expert te zijn. Met deze vijf vuistregels gebruik je AI verstandig.</p>
+
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-num">1</div>
+      <h3>Controleer altijd</h3>
+      <p>Is het antwoord belangrijk? Check het op een andere website of vraag het aan iemand die het weet.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">2</div>
+      <h3>Gebruik het voor tekst</h3>
+      <p>Brieven, e-mails, uitleg — dat doet AI uitstekend. Feiten over actualiteit of jouw gezondheid: wees voorzichtig.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">3</div>
+      <h3>De briefkaart-regel</h3>
+      <p>Zou je het op de achterkant van een briefkaart schrijven — zodat de postbode het ook kan lezen? Nee? Stop het dan ook niet in AI. Geen DigiD-codes, geen bankgegevens, geen medische dossiers.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">4</div>
+      <h3>Blijf nieuwsgierig</h3>
+      <p>Probeer het gewoon uit. Vraag iets wat je altijd al wilde weten. Je kunt niks stukmaken.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">5</div>
+      <h3>Jij hebt het laatste woord</h3>
+      <p>AI adviseert. Jij beslist. Dat is precies hoe het hoort te werken.</p>
+    </div>
+  </div>
+
+  <div class="callout callout-blue" style="margin-top:40px">
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <div style="flex:1;min-width:200px">
+        <strong>Nog vragen?</strong> Gewoon vragen aan Rick of Bart. Ze leggen het graag nog een keer uit — met of zonder AI.
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;flex-shrink:0">
+        <a href="mailto:rick@ai-werkers.nl" style="display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:white;padding:10px 18px;border-radius:50px;font-size:14px;font-weight:700;text-decoration:none;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Stuur een berichtje
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p>Gemaakt door <strong>Rick &amp; Bart</strong> · <strong>ai-werkers</strong> · hands-on AI voor het MKB<br/>
+  <span style="font-size:13px">Speciaal voor de mensen die we het meest waarderen.</span></p>
+</footer>
+
+<script>
+  // Progress bar
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.body.scrollHeight - window.innerHeight;
+    const progress = (scrollTop / docHeight) * 100;
+    document.getElementById('progress-bar').style.width = progress + '%';
+  });
+
+  // Hamburger menu
+  function toggleMenu() {
+    const btn = document.getElementById('hamburger');
+    const menu = document.getElementById('mobile-menu');
+    btn.classList.toggle('open');
+    menu.classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('hamburger').classList.remove('open');
+    document.getElementById('mobile-menu').classList.remove('open');
+  }
+</script>
+
+</body>
+</html>
